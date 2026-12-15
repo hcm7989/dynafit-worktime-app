@@ -108,7 +108,8 @@ function getMonth(year, month) {
     exists: !!sh,
     rows: [],
     leaveTypes: LEAVE_TYPES,
-    rule: { grace: GRACE_MIN, base: BASE_HOURS, half: HALF_HOURS }
+    rule: { grace: GRACE_MIN, base: BASE_HOURS, half: HALF_HOURS },
+    holidays: getHolidays(year, month)
   };
   if (!sh) return result;
 
@@ -335,6 +336,37 @@ function ensureWeekFormula(sh, row) {
   const merged = sh.getRange(row, COL.week).getMergedRanges()[0];
   const a = merged ? merged.getRow() : row, b = merged ? merged.getLastRow() : row;
   top.setFormula('=SUM(E' + a + ':E' + b + ')');
+}
+
+// ===== 공휴일 =====
+// 앱의 '기록 확인 필요' 표시에서 공휴일을 누락으로 잡지 않도록 구글 캘린더 '대한민국의 휴일'을 읽습니다.
+const HOLIDAY_CAL = 'ko.south_korea#holiday@group.v.calendar.google.com';
+
+/** 그 달의 공휴일 {yyyy-MM-dd: 이름}. 기념일(어버이날 등)은 뺍니다. 6시간 캐시. */
+function getHolidays(y, m) {
+  if (!y) { const n = new Date(); y = Number(fmt(n, 'yyyy')); m = Number(fmt(n, 'M')); }
+  const ck = 'hol-' + y + '-' + m, cache = CacheService.getScriptCache();
+  const hit = cache.get(ck);
+  if (hit) return JSON.parse(hit);
+  const out = {};
+  try {
+    const cal = CalendarApp.getCalendarById(HOLIDAY_CAL);
+    if (cal) {
+      const start = new Date(y, m - 1, 1), end = new Date(y, m, 1);
+      cal.getEvents(start, end).forEach(ev => {
+        if (!ev.isAllDayEvent()) return;
+        if (/기념일|Observance/i.test(ev.getDescription() || '')) return;
+        const name = ev.getTitle();
+        for (let d = new Date(ev.getAllDayStartDate()); d < ev.getAllDayEndDate(); d.setDate(d.getDate() + 1)) {
+          if (d < start || d >= end) continue;
+          const k = fmt(d, 'yyyy-MM-dd');
+          out[k] = out[k] ? out[k] + ', ' + name : name;
+        }
+      });
+    }
+  } catch (e) { /* 캘린더를 못 읽으면 공휴일 없이 진행 */ }
+  cache.put(ck, JSON.stringify(out), 21600);
+  return out;
 }
 
 // ===== 유틸 =====

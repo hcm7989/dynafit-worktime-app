@@ -203,6 +203,68 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .save{height:56px;border-radius:28px;color:#fff;font-weight:700;font-size:16px;background:linear-gradient(180deg,#26324A,#111A2C);box-shadow:0 12px 24px -12px rgba(15,23,38,.7),inset 0 1px 0 rgba(255,255,255,.16)}
 .hide{display:none!important}
 
+/* ===== 정돈된 레이아웃 ===== */
+:root{--lift:0 1px 2px rgba(15,23,38,.04),0 8px 24px -12px rgba(15,23,38,.12)}
+body{background:#F2F4F7}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 14px}
+.hd .day{font-size:22px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.hd .day small{display:inline;font-size:15px;font-weight:500;color:var(--slate);margin-left:6px;letter-spacing:-.01em}
+.hero{padding:10px 22px 26px;border-radius:30px;box-shadow:0 24px 48px -28px rgba(10,20,48,.55),inset 0 1px 0 rgba(255,255,255,.1)}
+.dial{margin-top:6px}
+.cta-wrap{margin-top:14px}
+
+/* 상단 누락 알림 (접힘이 기본) */
+.alert{margin:0 0 12px;border-radius:20px;background:#FFF5F5;box-shadow:inset 0 0 0 1px rgba(226,72,77,.18);overflow:hidden}
+.alert-h{width:100%;display:flex;align-items:center;gap:10px;padding:13px 16px;text-align:left;font-size:14px;font-weight:700;color:#B4262B}
+.alert-h .dot{width:8px;height:8px;border-radius:50%;background:var(--loss);box-shadow:0 0 0 4px rgba(226,72,77,.15);flex:none}
+.alert-h span:nth-of-type(1){flex:1}
+.alert-go{font-size:12.5px;font-weight:600;color:var(--loss)}
+.alert-h svg,.more-t svg{width:16px;height:16px;transition:transform .25s var(--ease);flex:none}
+.open > .alert-h svg,.more-t.open svg{transform:rotate(180deg)}
+.alert-body{display:none;padding:0 16px 6px}
+.alert.open .alert-body{display:block}
+.mi{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(226,72,77,.12)}
+.mi > span{font-size:14px;font-weight:600;color:var(--ink)}
+.mi small{display:block;font-size:12px;color:var(--loss);font-weight:500;margin-top:1px}
+.mi small.hol{color:var(--alpine)}
+.mi button{height:32px;padding:0 14px;border-radius:16px;font-size:13px;font-weight:700;background:#fff;box-shadow:inset 0 0 0 1px #F1D4D5;white-space:nowrap}
+.mi button.pri{color:var(--alpine);box-shadow:inset 0 0 0 1px rgba(49,87,245,.25)}
+.mi-more{font-size:12px;color:var(--slate);padding:4px 0 10px}
+
+/* 기록·통계 (평소엔 접힘) */
+.more-t{display:flex;align-items:center;justify-content:center;gap:6px;margin:22px auto 0;padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--slate)}
+.more-t:active{background:#E8ECF1}
+.more{margin-top:6px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:16px;background:#E6EAF0}
+.tabs button{height:36px;border-radius:12px;font-size:13.5px;font-weight:600;color:var(--slate);transition:.2s var(--ease)}
+.tabs button.on{background:var(--paper);color:var(--ink);box-shadow:0 2px 6px -2px rgba(15,23,38,.18)}
+.pane{display:none}.pane.on{display:block}
+.pane .card:first-child,.pane .sum{margin-top:12px}
+.rec-h{margin:14px 6px 0}
+.plan-empty{padding:18px 0 8px;font-size:14px;color:var(--slate);line-height:1.6}
+
+/* ===== 퇴근 플래너 ===== */
+.plan{margin-top:16px;padding:16px 18px}
+.plan-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+.plan-h h2{margin:0;font-size:15px;font-weight:700}
+.plan-h span{font-size:12px;color:var(--slate)}
+.pl{display:grid;grid-template-columns:1fr auto;align-items:center;padding:11px 0}
+.pl + .pl{border-top:1px solid #EEF1F4}
+.pl span{font-size:13.5px;font-weight:600}
+.pl small{display:block;font-size:11.5px;color:var(--slate);font-weight:500;margin-top:2px}
+.pl b{display:block;font-family:var(--num);font-size:26px;font-weight:600;text-align:right;line-height:1}
+.pl em{display:block;font-style:normal;font-size:11.5px;color:var(--slate);text-align:right;margin-top:3px}
+.pl.done b{color:var(--gain);font-family:Pretendard,sans-serif;font-size:15px;font-weight:700}
+.cap52{margin-top:6px;padding-top:12px;border-top:1px solid var(--hair)}
+.cap52-h{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--slate)}
+.cap52-h b{font-family:var(--num);font-size:18px;font-weight:600;color:var(--ink)}
+.track{position:relative;height:8px;border-radius:4px;background:#EEF1F5;margin-top:8px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--sky),var(--alpine));transition:width .5s var(--ease)}
+.track i.warn{background:linear-gradient(90deg,#FFC98A,#F08A24)}
+.track i.over{background:linear-gradient(90deg,var(--loss2),var(--loss))}
+.cap52 small{display:block;margin-top:6px;font-size:12px;color:var(--slate)}
+.cap52 small.warn{color:#D9730D;font-weight:600}.cap52 small.over{color:var(--loss);font-weight:600}
+
 .toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translate(-50%,-24px);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:.35s var(--ease);z-index:20;pointer-events:none;white-space:nowrap;
   background:rgba(15,23,38,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 12px 30px -10px rgba(10,20,48,.5)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -212,6 +274,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 </head>
 <body>
 <main class="app" id="app">
+  <header class="hd"><div class="day" id="day">-</div></header>
+
+  <section class="alert hide" id="missBox">
+    <button class="alert-h" onclick="toggleBox('missBox')" aria-expanded="false"><i class="dot"></i><span id="missT">누락된 기록</span><span class="alert-go">확인</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="alert-body" id="missList"></div>
+  </section>
+
   <section class="hero">
     <svg class="ridge" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
       <defs>
@@ -221,16 +290,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
       <path d="M0 78 L38 52 L62 64 L104 26 L132 48 L158 38 L196 70 L236 34 L262 50 L300 18 L338 56 L366 44 L400 66 L400 120 L0 120Z" fill="url(#rg1)"/>
       <path d="M0 96 L50 74 L84 86 L128 62 L170 84 L214 66 L250 88 L292 70 L330 90 L372 76 L400 86 L400 120 L0 120Z" fill="url(#rg2)"/>
           </svg>
-
-    <div class="top">
-      <div class="day" id="day">-</div>
-    </div>
-
     <div class="dial" aria-live="polite">
       <svg viewBox="0 0 300 300" id="ring" role="img" aria-label="오늘 근무 진행"></svg>
       <div class="core" id="core"></div>
     </div>
-
     <div class="punches">
       <div class="pc"><span>출근</span><b class="n" id="pIn">-</b></div>
       <div class="rule"></div>
@@ -240,6 +303,23 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
   <div class="cta-wrap"><button class="cta" id="cta" onclick="primary()">출근하기</button></div>
 
+  <button class="more-t" id="moreT" onclick="toggleMore()" aria-expanded="false"><span>기록 · 통계</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="more hide" id="more">
+    <div class="tabs" id="tabs"><button data-tab="plan">퇴근 플래너</button><button data-tab="month">월간</button><button data-tab="list">날짜별</button></div>
+
+    <div class="pane" data-pane="plan">
+      <section class="card plan" id="plan">
+        <div class="plan-h"><h2>퇴근 플래너</h2><span id="planNow"></span></div>
+        <div id="planList"></div>
+        <div class="cap52" id="cap52">
+          <div class="cap52-h"><span>이번 주 실근무</span><b id="w52">0h</b></div>
+          <div class="track"><i id="w52bar"></i></div>
+          <small id="w52note"></small>
+        </div>
+      </section>
+    </div>
+
+    <div class="pane" data-pane="month">
   <section class="card sum">
     <div class="sum-h">
       <button class="pg" onclick="shift(-1)" aria-label="이전 달"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -265,9 +345,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
     <div class="wh"><h2>이번 주</h2><b id="wSum">0</b></div>
     <div class="bars" id="bars"></div>
   </section>
+    </div>
 
-  <div class="rec-h"><h2>날짜별 기록</h2><span>누르면 고칠 수 있어요</span></div>
-  <div id="list"></div>
+    <div class="pane" data-pane="list">
+      <div class="rec-h"><span>누르면 고칠 수 있어요</span></div>
+      <div id="list"></div>
+    </div>
+  </div>
 </main>
 
 <div class="scrim" id="scrim" onclick="closeSheet()"></div>
@@ -416,6 +500,8 @@ function render(){
   const monthSum = rows.reduce((a, r) => a + (r.hours || 0), 0);
   $('mTitle').innerHTML = '<span>' + S.year + '</span>' + S.month + '월';
   if (showToday) renderToday(today);
+  renderMissing(rows, t);
+  renderPlan(rows, t, showToday ? today : null);
   renderSummary(rows, t, monthSum, showToday);
   renderWeek(rows, t);
   renderList(rows, t);
@@ -490,6 +576,102 @@ function renderToday(r){
     core.innerHTML = `<div class="cap">지금 퇴근하면</div>${big}<div class="sub">${sub}</div>`;
     cta.className = 'cta out'; cta.innerHTML = '퇴근하기 <span class="n">' + nowHM() + '</span>';
   }
+}
+
+/* ---------- 기록 확인 필요: 빠진 출퇴근 찾기 ---------- */
+const REMIND_IN_MIN = 10*60 + 30;   // 평일 이 시각이 지나도 출근 기록이 없으면 표시
+function missingOf(rows, t){
+  const hol = S.holidays || {}, list = [];
+  rows.forEach(r => {
+    if (r.date > t || r.label) return;
+    const wd = r.dow > 0 && r.dow < 6, today = r.date === t, h = hol[r.date];
+    if (!r.in && !r.out){
+      if (!wd) return;
+      if (h) list.push({ r, why: h + ' — 휴일로 표시할까요?', hol: h });
+      else if (!today) list.push({ r, why: '출퇴근 기록 없음' });
+      else if (nowMin() >= REMIND_IN_MIN) list.push({ r, why: '오늘 출근 기록 전' });
+      return;
+    }
+    if (r.in && !r.out && !today) list.push({ r, why: '퇴근 기록 누락' });
+    else if (!r.in && r.out) list.push({ r, why: '출근 기록 누락' });
+  });
+  return list.reverse();
+}
+function renderMissing(rows, t){
+  const box = $('missBox'), list = missingOf(rows, t), MAX = 6;
+  if (!list.length){ box.classList.add('hide'); return; }
+  box.classList.remove('hide');
+  $('missT').textContent = '누락된 기록 ' + list.length + '건';
+  $('missList').innerHTML = list.slice(0, MAX).map(({ r, why, hol }) => {
+    const d = new Date(r.date + 'T00:00:00');
+    const act = hol ? `<button class="pri" onclick="markHoliday('${r.date}')">휴일로 표시</button>`
+                    : `<button onclick="openSheet('${r.date}')">고치기</button>`;
+    return `<div class="mi"><span>${d.getMonth()+1}월 ${d.getDate()}일 ${DOW[r.dow]}<small class="${hol ? 'hol' : ''}">${esc(why)}</small></span>${act}</div>`;
+  }).join('') + (list.length > MAX ? `<div class="mi-more">외 ${list.length - MAX}건은 기록 · 통계 → 날짜별에서 확인하세요</div>` : '');
+}
+function toggleBox(id){ const b = $(id), on = b.classList.toggle('open'); b.querySelector('button').setAttribute('aria-expanded', on); }
+let tab = '';
+function toggleMore(){
+  const on = $('more').classList.toggle('hide') === false;
+  $('moreT').classList.toggle('open', on); $('moreT').setAttribute('aria-expanded', on);
+  if (on){ if (!tab){ const t = S && S.rows.find(r => r.date === todayStr()); setTab(t && t.in && !t.out && !t.label ? 'plan' : 'month'); } setTimeout(() => $('tabs').scrollIntoView({ behavior:'smooth', block:'start' }), 30); }
+}
+function setTab(k){
+  tab = k;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === k));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.dataset.pane === k));
+}
+async function markHoliday(ds){
+  const name = (S.holidays || {})[ds] || '';
+  const label = /대체/.test(name) ? '대체휴일' : '공휴일';
+  S = await call('saveEntry', ds, null, null, { kind: 'leave', label, memo: name });
+  render(); toast(label + '로 표시했어요');
+}
+
+/* ---------- 퇴근 플래너: 오늘·이번 주·이번 달 ±0 퇴근 시각 + 주 52시간 ---------- */
+const WEEK_CAP = 52, LUNCH = 1;
+const realHours = (r, half) => (half ? HALF : BASE - LUNCH) + (r.hours || 0);   // 하루 실근무 = 기준(점심 제외) + ±
+function renderPlan(rows, t, today){
+  const live = today && today.in && !today.out && !today.label;
+  $('cap52').classList.toggle('hide', !live);
+  if (!live){
+    $('planNow').textContent = '';
+    $('planList').innerHTML = `<div class="plan-empty">${today && today.out ? '오늘은 퇴근 기록까지 끝났어요.' : today && today.label ? '오늘은 ' + esc(today.label) + '이에요.' : '출근하면 오늘·이번 주·이번 달 기준 퇴근 시각을 계산해 드려요.'}</div>`;
+    return;
+  }
+  const half = isHalf(today), base = half ? HALF : BASE;
+  const start = roundIn(today.in), now = nowMin();
+  const wk = weekOf(t);
+  const past = rows.filter(r => r.date < t);
+  const weekBal = past.filter(r => weekOf(r.date) === wk).reduce((a, r) => a + (r.hours || 0), 0);
+  const monthBal = past.reduce((a, r) => a + (r.hours || 0), 0);
+  const items = [
+    ['오늘 ±0', 0, '오늘 하루만 기준'],
+    ['이번 주 ±0', weekBal, '이번 주 ' + (fmtH(weekBal) || '0') + 'h 반영'],
+    ['이번 달 ±0', monthBal, '이번 달 ' + (fmtH(monthBal) || '0') + 'h 반영']
+  ];
+  $('planNow').textContent = '지금 ' + nowHM();
+  $('planList').innerHTML = items.map(([name, bal, note]) => {
+    const target = Math.max(start, start + base*60 - Math.round(bal*60));
+    let right;
+    if (target <= now) right = `<b>지금 퇴근 OK</b><em>${toHM(target)}부터 충족</em>`;
+    else if (target >= 24*60) right = `<b>—</b><em>오늘 안에 못 채워요</em>`;
+    else { const d = target - now; right = `<b>${toHM(target)}</b><em>${d >= 60 ? Math.floor(d/60) + '시간 ' : ''}${d % 60 ? d % 60 + '분 ' : ''}남음</em>`; }
+    return `<div class="pl${target <= now ? ' done' : ''}"><span>${name}<small>${note}</small></span><div>${right}</div></div>`;
+  }).join('');
+  // 주 52시간: 지난 근무일 실근무 + 오늘 지금까지 인정분
+  const wkPast = past.filter(r => weekOf(r.date) === wk && r.in && r.out && !r.label)
+    .reduce((a, r) => a + realHours(r, isHalf(r)), 0);
+  const el = Math.max(0, (now - now % 30 - start)/60);
+  const todayReal = Math.max(0, el - (!half && el > 4 ? LUNCH : 0));
+  const tot = Math.round((wkPast + todayReal)*10)/10;
+  const lvl = tot >= WEEK_CAP ? 'over' : tot >= WEEK_CAP - 4 ? 'warn' : '';
+  $('w52').textContent = tot + 'h / ' + WEEK_CAP + 'h';
+  $('w52bar').style.width = Math.min(100, tot/WEEK_CAP*100) + '%';
+  $('w52bar').className = lvl;
+  const left = Math.round((WEEK_CAP - tot)*10)/10;
+  $('w52note').textContent = lvl === 'over' ? '주 52시간을 넘었어요' : lvl === 'warn' ? '52시간까지 ' + left + '시간 남았어요' : '52시간까지 ' + left + '시간 여유';
+  $('w52note').className = lvl;
 }
 
 function weekOf(ds){ const d = new Date(ds + 'T00:00:00'); d.setDate(d.getDate() - (d.getDay()+6)%7); return ymd(d); }
@@ -621,6 +803,7 @@ function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt
 let tt; function toast(m){ const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2000); }
 
 document.querySelectorAll('#kinds button').forEach(b => b.onclick = () => setKind(b.dataset.k));
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
 $('eIn').oninput = preview; $('eOut').oninput = preview;
 document.addEventListener('visibilitychange', () => { if (!document.hidden && cur) load(cur.year, cur.month); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
@@ -629,7 +812,8 @@ setInterval(() => { if (S) render(); }, 30000);
 /* ---------- 데모 데이터 (구글 시트 밖에서 열었을 때만) ---------- */
 const Demo = (() => {
   const d = new Date(), y = d.getFullYear(), m = d.getMonth()+1, days = new Date(y, m, 0).getDate();
-  const rows = [];
+  const rows = [], holidays = {};
+  holidays[ymd(new Date(y, 11, 25))] = '기독탄신일';
   const sample = [['9:12','17:31'],['8:31','19:32'],['8:59','18:41'],['9:03','18:31'],['8:11','17:43'],['9:07','16:31']];
   for (let i = 1; i <= days; i++){
     const dt = new Date(y, m-1, i), ds = ymd(dt);
@@ -637,10 +821,13 @@ const Demo = (() => {
     if (i < d.getDate() && r.dow > 0 && r.dow < 6){ const s = sample[i % 6]; r.in = s[0]; r.out = s[1]; r.hours = calc(s[0], s[1]); }
     if (i === 3){ Object.assign(r, {in:'', out:'', hours:null, label:'연차'}); }
     if (i === 12 && r.dow > 0 && r.dow < 6) r.memo = '회식';
+    if (i === 9 && r.in){ r.out = ''; r.hours = null; }
+    if (i === 10 && r.in){ r.in = ''; r.out = ''; r.hours = null; }
+    if (holidays[ds] && !r.label){ r.in = ''; r.out = ''; r.hours = null; }
     if (i === d.getDate() && /active/.test(location.search)) r.in = '9:03';
     rows.push(r);
   }
-  const st = () => ({ year:y, month:m, sheetName: String(y).slice(2)+'-'+String(m).padStart(2,'0')+'월 근무시간', exists:true, rows: JSON.parse(JSON.stringify(rows)), leaveTypes:['연차','공휴일','대체휴일','출장','교육','산행','워크샵','경조사','기타'] });
+  const st = () => ({ year:y, month:m, sheetName: String(y).slice(2)+'-'+String(m).padStart(2,'0')+'월 근무시간', exists:true, rows: JSON.parse(JSON.stringify(rows)), leaveTypes:['연차','공휴일','대체휴일','출장','교육','산행','워크샵','경조사','기타'], holidays });
   const find = ds => rows.find(r => r.date === ds);
   return {
     getMonth: () => st(),
