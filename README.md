@@ -76,7 +76,7 @@
 
 ### 업데이트
 
-화면(`Index.html`, `app/`)은 `main`에 올라가면 GitHub Pages로 자동 배포되어 폰에 바로 반영됩니다.
+화면(`Index.html`, `app/`)은 `main`에 올라가면 GitHub Pages로 자동 배포됩니다. 올릴 때 `Index.html`의 `APP_VER` 값을 바꾸면, 폰 앱이 열릴 때 캐시를 건너뛰고 새 화면으로 바로 바뀝니다.
 서버(`Code.gs`)는 자동 배포를 설정해 두면 변경이 올라갈 때마다 GitHub Actions가 Apps Script에 업로드하고 웹 앱을 새 버전으로 갱신합니다. 폰 주소는 그대로입니다.
 자동 배포 없이 할 때는 Apps Script에 코드를 붙여넣고 **배포 → 배포 관리 → 수정 → 버전: 새 버전**으로 다시 배포합니다.
 

@@ -882,6 +882,24 @@ const Demo = (() => {
   };
 })();
 
+/* ---------- 새 버전 자동 반영 ----------
+ * GitHub Pages는 화면을 최대 10분 캐시하고, 홈 화면 앱은 예전 화면을 붙잡고 있을 때가 있어요.
+ * 열 때마다 캐시를 건너뛰고 최신 index를 확인해서 버전이 다르면 새로 불러옵니다.
+ * 화면을 고쳐 올릴 때마다 APP_VER를 바꿔 주세요. */
+const APP_VER = '20261215-4';
+async function checkUpdate(){
+  if (MODE !== 'api') return;
+  try {
+    const last = Number(sessionStorage.getItem('wpUpd') || 0);
+    if (Date.now() - last < 60000) return;
+    const t = await (await fetch(location.pathname + '?_=' + Date.now(), { cache: 'no-store' })).text();
+    const m = t.match(/const APP_VER = '([^']+)'/);
+    if (m && m[1] !== APP_VER){ sessionStorage.setItem('wpUpd', String(Date.now())); location.replace(location.pathname + '?v=' + m[1]); }
+  } catch(e){}
+}
+checkUpdate();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
+
 if (MODE === 'setup') showSetup(); else load();
 </script>
 </body>
