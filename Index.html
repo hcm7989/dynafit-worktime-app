@@ -224,6 +224,11 @@ body{background:#F2F4F7}
 .core .sub b{font-size:15px;margin:0 1px;color:#fff}
 .core .sub b.gain{color:var(--gain2)}.core .sub b.loss{color:var(--loss2)}
 .core .sub b.w{font-family:Pretendard,sans-serif;font-size:13px;font-weight:700}
+.tsub{position:relative;z-index:1;text-align:center;margin-top:10px}
+.tsub .sub{display:inline-block;font-size:13px;font-weight:500;color:rgba(255,255,255,.85);padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);white-space:nowrap}
+.tsub .sub b{font-family:var(--num);font-size:16px;font-weight:600;margin:0 1px;color:#fff}
+.tsub .sub b.gain{color:var(--gain2)}.tsub .sub b.loss{color:var(--loss2)}
+.tsub .sub b.w{font-family:Pretendard,sans-serif;font-size:13px;font-weight:700}
 .pc{display:block;width:100%;padding:6px 0;border-radius:16px;transition:background .2s}
 .pc:active{background:rgba(255,255,255,.08)}
 .pc span{display:flex;align-items:center;justify-content:center;gap:4px}
@@ -310,6 +315,7 @@ body{background:#F2F4F7}
       <svg viewBox="0 0 300 300" id="ring" role="img" aria-label="오늘 근무 진행"></svg>
       <div class="core" id="core"></div>
     </div>
+    <div class="tsub"><span class="sub" id="tSub"></span></div>
     <div class="punches">
       <button class="pc" onclick="editTime('in')" aria-label="출근 시간 고치기"><span>출근 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></span><b class="n" id="pIn">-</b></button>
       <div class="rule"></div>
@@ -593,7 +599,8 @@ function renderToday(r, monthSum){
       cta.className = 'cta out'; cta.innerHTML = '퇴근하기 <span class="n">' + nowHM() + '</span>';
     }
   }
-  core.innerHTML = head + `<div class="sub">${sub}</div>`;
+  core.innerHTML = head;
+  $('tSub').innerHTML = sub;
 }
 
 /* 메인의 출근·퇴근 칸을 누르면 그 시간을 직접 고치기 */
